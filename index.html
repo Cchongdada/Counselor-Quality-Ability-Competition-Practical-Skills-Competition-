@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0"
+          name="viewport">
+    <title>作者:21计科4班 李琯珽</title>
+    <link rel="stylesheet" href="css/css.css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;   /* ❗ 改这里 */
+            font-family: 'Arial', sans-serif;
+            background-color: #fff;
+            color: #000;
+        }
+
+        .header, .footer {
+            flex: 0 0 auto;
+        }
+
+        .main {
+            flex: 1 1 auto;              /* 吃掉 header/footer 之外的高度 */
+            width: 100%;
+
+            display: flex;               /* 👇 新增 */
+            flex-direction: column;
+            justify-content: center;     /* 👈 上下居中 */
+            align-items: center;         /* 👈 左右居中 */
+
+            background-color: #b40000;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+            font-family: 'hwzs', serif;
+        }
+
+
+        .header, .main, .footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            background-color: #fff;
+            color: #000;
+            padding: 20px 10px;
+        }
+
+        .header-content{
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 0 16px;
+        }
+
+        @media (max-width: 768px){
+            .header-content{
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+
+        .header-text {
+            text-align: center;
+        }
+
+        .motto{
+            width: auto;
+            max-width: 60%;
+            font-size: 26px;
+            font-family: '2312', sans-serif;
+            white-space: nowrap;
+        }
+
+        /* 小屏适配 */
+        @media (max-width: 768px){
+            .motto{
+                max-width: 70%;
+                font-size: 18px;
+                font-family: '2312', sans-serif;
+                white-space: normal; /* 小屏允许换行 */
+                text-align: right;
+            }
+        }
+
+
+        .main {
+            background-color: #b40000;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+            font-family: 'hwzs', serif;
+        }
+
+        .footer {
+            font-size: 24px;
+            background-color: #fff;
+            color: #000;
+            padding: 10px 0;
+            font-family: '2312', sans-serif;
+
+        }
+
+        .title{
+            width: 100%;
+            font-size: clamp(32px, 5vw, 70px);
+            margin-top: clamp(16px, 6vh, 80px);
+            margin-bottom: 20px;
+        }
+
+        .choose{
+            width: 100%;
+            font-size: clamp(20px, 3.2vw, 48px);
+            margin-top: clamp(12px, 4vh, 50px);
+        }
+
+
+        a:hover {
+            text-decoration: underline; /* 鼠标悬停下划线 */
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="header-content">
+        <div class="logo">
+            <img alt="广州华商学院标志"
+                 src="logo.png"
+                 style="width: 20%;">
+        </div>
+        <div class="motto">厚德 励志 博学 创新</div>
+    </div>
+</div>
+<div class="main">
+    <div class="title">
+        <div>广州华商学院</div>
+        <div>第八届辅导员素质能力大赛实践技能比赛</div>
+    </div>
+    <div class="choose">
+        <a style="margin-right: 5%;color: inherit;text-decoration: none;" href="1.html">一、案例研讨</a>
+        <a style="color: inherit;text-decoration: none;" href="2.html">二、谈心谈话</a>
+    </div>
+</div>
+<div class="footer" >
+    <p style="margin-top: 5px;margin-bottom: 0;">广州·增城</p>
+    <p id="today" style="margin-top: 5px;margin-bottom: 0;"></p>
+    <p style="margin-top: 5px;margin-bottom: 5px;font-size: 20px">请按F11全屏页面</p>
+</div>
+<script>
+    const d = new Date();
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+
+    document.getElementById('today').innerText =
+        `${year}年${month}月${day}日`;
+</script>
+</body>
+</html>
